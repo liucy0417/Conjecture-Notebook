@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,geometry,fontspec,fancyhdr,xcolor,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=18pt,headsep=7mm}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\definecolor{deep}{HTML}{142D45}
+\definecolor{accent}{HTML}{00675B}
+\definecolor{pale}{HTML}{EAF5F2}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Sixteen blocks and a distinguished index},pdfauthor={liucy0417}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent} CONJECTURE NOTEBOOK \quad / \quad P001}
+\fancyhead[R]{\sffamily\small\color{deep} Extremal combinatorics \quad v0.1}
+\fancyfoot[L]{\sffamily\small\color{deep} @liucy0417 \quad / \quad Open question \quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage\ / 2}
+\newcommand{\hd}[1]{\par\vspace{4pt}\textcolor{accent}{\sffamily\large\bfseries #1}\par}
+\newcommand{\tit}[1]{{\sffamily\bfseries\color{deep}\fontsize{21}{24}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\zone}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par}
+\linespread{1.17}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\color{deep}
+\tit{Sixteen blocks and a distinguished index}
+When no block has five or more hits, one block with four hits earns one point. A second such block adds one point. A third lifts the score to sixteen. Can overlaps between distinct blocks exploit this jump more effectively than exact repetition?
+
+\hd{The question}
+Let $[n]=\{1,\ldots,n\}$. Choose sixteen indexed six-element subsets $B_1,\ldots,B_{16}$ of $[33]$, allowing repetitions. An outcome is a pair $(D,j)$ with $D$ a six-element subset of $[33]$ and $j\in[16]$. Count it once if any of the following conditions holds.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item At least one block meets $D$ in five or six elements.
+\item At least three indices $i$ satisfy $|B_i\cap D|=4$.
+\item The distinguished index satisfies $|B_j\cap D|=4$.
+\end{enumerate}
+Let $M$ be the maximum number of favorable pairs over all such families.
+\zone{\textbf{Conjecture.} $M=442\,113$. An example attaining this value is given below. Prove that no family does better, or give a family scoring at least $442\,114$.}
+
+\hd{Five triples and a singleton}
+Take three copies of each of the five disjoint sets $\{6k+1,\ldots,6k+6\}$ for $0\le k<5$. Fill the remaining slot with $\{1,7,13,31,32,33\}$. Any two distinct sets share at most one point. A draw meeting both in at least four points would need at least $4+4-1=7$ elements.
+
+For a fixed block, the numbers of draws meeting it in at least five and in exactly four elements are respectively
+\[
+ A=1+6\cdot27=163,\qquad B=\binom64\binom{27}2=5\,265.
+\]
+For a tripled block, each of these $A+B$ draws makes all sixteen indices favorable. For the singleton, the $B$ draws with exactly four hits each contribute just one index. Since the draw classes for distinct sets are disjoint, the resulting score is
+\[
+ 5\cdot16(A+B)+(16A+B)=5\cdot86\,848+7\,873=\mathbf{442\,113}.
+\]
+\hd{What is left to show?}
+It is tempting to treat each triple as a unit. That assumes away the main difficulty. Three different blocks may all hit the same draw in four places. A proof has to control how often such coincidences occur across the whole family.
+
+\newpage
+\tit{Counting the gap}
+\hd{A bound for every family}
+Fix a draw $D$. Let $z$ be the number of indices with at least five hits and $y$ the number with exactly four. The number of favorable labels is
+\[
+ f(D)=\begin{cases}
+ 16 &\text{if } z\ge1\text{ or }y\ge3,\\
+ y &\text{otherwise.}
+ \end{cases}
+ \qquad f(D)\le16z+\tfrac{16}3y.
+\]
+Each index contributes to $z$ for exactly $A$ draws and to $y$ for exactly $B$ draws. Summation gives $\sum_D f(D)\le16^2(A+B/3)$. Together with the construction, this yields
+\zone{\centering $\displaystyle 442\,113\ \le\ M\ \le\ 491\,008.$\quad The gap is $48\,895$ outcomes.}
+
+\hd{Origin of the model}
+Consider sixteen Shuangseqiu entries costing 32 units in total. Each entry specifies six red numbers and one of sixteen blue labels. Use only ordinary prizes, excluding extra awards and exceptional changes. Assume each of the four highest prize levels exceeds 32. Require some prize for every possible outcome and count outcomes whose total payout strictly exceeds 32.
+
+One block meets $\sum_{h=3}^{6}\binom6h\binom{27}{6-h}=63\,928$ red draws in at least three places. Since $16\cdot63\,928<\binom{33}6$, some draw meets every block in at most two places. Only a matched blue label can secure a prize on this draw. Hence each blue label must occur exactly once, which also suffices for the guarantee. Index entries by blue label.
+
+Five red hits or more suffice, as do four with a matching label. Otherwise the matched entry pays 5 or 10, and every four-hit entry pays 10. Two four-hit entries give at most 30 in total, while three give at least 35. This yields the question on page one. The score counts outcomes and does not measure expected profit.
+
+\hd{Reproduction and related work}
+The script \texttt{check.py} scores a supplied family. A second script, \texttt{audit.py}, traverses all $1\,107\,568$ red draws. For the example, exactly $27\,303$ draws have sixteen favorable labels and $5\,265$ have one. The remaining $1\,075\,000$ have none.
+
+\small
+Cushing and Stewart study \href{https://arxiv.org/abs/2307.12430}{minimum lottery covers}. Liu, Liu and Teo discuss \href{https://sme.cuhk.edu.cn/sites/default/files/2025-12/Book_of_Abstracts_12_25_v1.pdf}{overlap under a budget constraint} (POMS-HK 2026, B2). The \href{https://www.sxfc.gov.cn/upload/resources/file/2026/01/16/526598.pdf}{prize schedule} motivates the model. Earlier references to this precise objective are welcome.
+
+\textbf{Attribution.} Proposed in this project by \href{https://github.com/liucy0417}{@liucy0417}. OpenAI ChatGPT/Codex assisted with formulation, literature search, bounds, code and writing. No claim of priority, peer review or formal verification is made.
+\end{document}
