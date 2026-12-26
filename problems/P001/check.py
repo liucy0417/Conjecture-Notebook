@@ -82,9 +82,9 @@ def main():
         raise ArithmeticError("unexpected result, check the data and the bound")
     print("Favorable index count -> number of draws:", dict(sorted(hist.items())))
     print(f"Score: {score:,} / {16*comb(33,6):,}")
-    print(f"Current example: {target:,}    General upper bound: {ceiling:,}")
+    print(f"Proved maximum (v0.3): {target:,}    Earlier counting bound: {ceiling:,}")
     print("Refutes the original conjecture:", "YES" if score > original else "no")
-    print("Improves on the current example:", "YES" if score > target else "no")
+    print("Exceeds the proved maximum (check for inconsistency):", "YES" if score > target else "no")
 
 
 if __name__ == "__main__":

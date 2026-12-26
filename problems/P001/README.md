@@ -2,10 +2,11 @@
 
 [中文](README.zh-CN.md) · [Counterexample PDF](P001-v0.2.pdf) · [Original v0.1 note](P001.pdf) · [TeX](P001.tex) · [Example](witness.json) · [Project](../../README.md)
 
-**Refuted in v0.2.** [A counterexample](counterexample.md) scores **451,392**. The [v0.1 release](https://github.com/liucy0417/Conjecture-Notebook/releases/tag/p001-v0.1) preserves the original question and example below. The exact maximum is open.
+**v0.3 · The maximum is exactly 451,392.** The [v0.2 counterexample](counterexample.md) is optimal. A maximizing family consists of the seven six-subsets of a seven-set and three other six-sets taken three times each. The four underlying sets must meet pairwise in at most one point, and that condition suffices.
 
+[Proof](optimum.md) · [English PDF](P001-v0.3.pdf) · [中文 PDF](P001-v0.3.zh-CN.pdf) · [Lean theorems](formal/Optimum.lean) · [Reproduction guide](VERIFICATION.md)
 
-Proposed here by [@liucy0417](https://github.com/liucy0417) with AI assistance.
+The [v0.1 release](https://github.com/liucy0417/Conjecture-Notebook/releases/tag/p001-v0.1) preserves the original question. [@liucy0417](https://github.com/liucy0417) contributed the question, counterexample and solution with AI assistance.
 
 ## Question
 
@@ -33,7 +34,7 @@ $$
 
 Each tripled block contributes $16(A+B)=86{,}848$ pairs. The last block contributes $16A+B=7{,}873$. These contributions are disjoint, giving **442,113**.
 
-## An upper bound for every family
+## The earlier counting bound
 
 Fix $D$. Let $z$ count indices with at least five hits, and $y$ count those with exactly four. The number of favorable labels is
 
@@ -41,11 +42,13 @@ $$
 f(D)=\begin{cases}16 & z\ge1 \text{ or } y\ge3,\\ y & \text{otherwise.}\end{cases}
 $$
 
-In each case $f(D)\le16z+16y/3$. Summing over all draws, each of the sixteen indices is counted $A$ times in $z$ and $B$ times in $y$. Combining this with the [new example](counterexample.md) gives
+In each case $f(D)\le16z+16y/3$. Summing over all draws, each of the sixteen indices is counted $A$ times in $z$ and $B$ times in $y$. Combining this with the [v0.2 example](counterexample.md) gave the following interval before the proof in v0.3.
 
 $$
 451{,}392\ \le\ \max \sum_D f(D)\ \le\ 16^2(A+B/3)=491{,}008.
 $$
+
+The [sharp loss bound](optimum.md) now reduces the upper endpoint to 451,392.
 
 ## Why these conditions?
 
@@ -75,7 +78,7 @@ python3 -B -m unittest -v test_counts
 
 [check.py](check.py) enumerates every draw with four or more hits on at least one block, scoring by both the definition and the payout threshold. [audit.py](audit.py) independently evaluates all 1,107,568 draws using sets and the payout rule. Both count the same 17,721,088 possible pairs. Neither searches all families.
 
-The default is now [counterexample.json](counterexample.json). To test a candidate, replace the filename with your JSON file in either command. Supply 16 rows of six distinct integers from 1 to 33. Repeated rows are valid. To build the note, run `xelatex P001.tex` twice with Liberation Serif and Liberation Sans installed.
+The default is [counterexample.json](counterexample.json). To test a candidate, replace the filename with your JSON file in either command. Supply 16 rows of six distinct integers from 1 to 33. Repeated rows are valid. To build the note, run `xelatex P001.tex` twice with Liberation Serif and Liberation Sans installed.
 
 ## Background and attribution
 
@@ -83,4 +86,4 @@ The default is now [counterexample.json](counterexample.json). To test a candida
 - C. Liu, J. Liu and C. P. Teo, [From Coverage to Pairwise-Overlap](https://sme.cuhk.edu.cn/sites/default/files/2025-12/Book_of_Abstracts_12_25_v1.pdf#page=41), POMS-HK 2026, session B2, conference abstract. Related work on overlap under a budget constraint.
 - [Prize rules that motivated the model](https://www.sxfc.gov.cn/upload/resources/file/2026/01/16/526598.pdf) (Chinese).
 
-We did not locate the exact question in the sources checked. Earlier references are welcome. No priority or peer-review claim is made. OpenAI ChatGPT/Codex assisted in problem formulation, literature search, bounds, implementation and writing. No Lean verification is claimed.
+We have not identified a prior proof of this exact theorem in the sources examined. Earlier references and independent review are welcome. OpenAI ChatGPT/Codex assisted with formulation, literature search, counterexample discovery, proof development, Lean formalization, testing, review and writing. Three separate AI reviews were performed. No external human peer review or priority is claimed.

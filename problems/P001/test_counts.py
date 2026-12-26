@@ -42,6 +42,16 @@ class Counts(unittest.TestCase):
                     total += extra*ways
         self.assertEqual(evaluate(rows)[0], total)
 
+    def test_equality_and_overlap(self):
+        # Four underlying sets may share one point. One extra shared point
+        # between the seven-set and a six-set costs exactly 60 full draws.
+        from itertools import combinations
+        seven = [list(b) for b in combinations(range(1, 8), 6)]
+        x, y, z = [[1, *range(i, i + 5)] for i in (8, 13, 18)]
+        self.assertEqual(evaluate(seven + [x, y, z] * 3)[0], 451392)
+        z[1] = 2
+        self.assertEqual(evaluate(seven + [x, y, z] * 3)[0], 451392 - 16*60)
+
     def test_threshold(self):
         for fours in range(17):
             for low in range(4):

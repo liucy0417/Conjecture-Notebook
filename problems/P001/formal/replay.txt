@@ -1,0 +1,38 @@
+lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -DwarningAsError=true -o Scoring.olean Scoring.lean
+lean -DwarningAsError=true -o ParityBounds.olean ParityBounds.lean
+'Parity.twoCovers' does not depend on any axioms
+'Parity.duplicates' does not depend on any axioms
+'Parity.singles' does not depend on any axioms
+'Parity.finalTable' does not depend on any axioms
+lean -DwarningAsError=true -o Core.olean Core.lean
+lean -DwarningAsError=true -o Counting.olean Counting.lean
+lean -DwarningAsError=true -o Graph.olean Graph.lean
+lean -DwarningAsError=true -o Budget.olean Budget.lean
+lean -DwarningAsError=true -o Inc.olean Inc.lean
+lean -DwarningAsError=true -o Pairs.olean Pairs.lean
+lean -DwarningAsError=true -o Holes.olean Holes.lean
+lean -DwarningAsError=true -o LowBasics.olean LowBasics.lean
+lean -DwarningAsError=true -o LowMarked.olean LowMarked.lean
+lean -DwarningAsError=true -o Low.olean Low.lean
+'P001.low_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -DwarningAsError=true -o High.olean High.lean
+lean -DwarningAsError=true -o Attain.olean Attain.lean
+lean -DwarningAsError=true -o Shape.olean Shape.lean
+lean -DwarningAsError=true -o HighRigid.olean HighRigid.lean
+lean -DwarningAsError=true -o GroupLoss.olean GroupLoss.lean
+lean -DwarningAsError=true -o Combined.olean Combined.lean
+lean -DwarningAsError=true -o Bounds.olean Bounds.lean
+lean -DwarningAsError=true -o Optimum.olean Optimum.lean
+'P001.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P001.public_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P001.optimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -DwarningAsError=true -o Ordinary.olean Ordinary.lean
+'P001.ordinary_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P001.all_blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P001.sample_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+All modules compiled from source.
+leanchecker --fresh -v Ordinary
+replaying Ordinary with --fresh
+Kernel replay passed.

@@ -2,9 +2,11 @@
 
 [English](README.md) · [反例 PDF](P001-v0.2.pdf) · [原始题面 PDF](P001.pdf) · [返回首页](../../README.zh-CN.md)
 
-**v0.2 · 原猜想已被推翻。** [反例与证明](counterexample.zh-CN.md) 给出 451,392 种有利结果。以下保留原问题与较早的构造。[首版记录](https://github.com/liucy0417/Conjecture-Notebook/releases/tag/p001-v0.1) 可以单独查阅。
+**v0.3 · 最大值恰为 451,392。** [v0.2 反例](counterexample.zh-CN.md) 已经最优。所有最优解都取自一个七元组的七个六元子集，另加三个六元组各重复三次。四个基础组两两至多交一点，这是取等的充要条件。
 
-项目提题人 [@liucy0417](https://github.com/liucy0417)，AI 协助参与。
+[八页中文证明](P001-v0.3.zh-CN.pdf) · [英文证明](optimum.md) · [Lean 主定理](formal/Optimum.lean) · [复算步骤](VERIFICATION.md) · [首版记录](https://github.com/liucy0417/Conjecture-Notebook/releases/tag/p001-v0.1)
+
+项目提题、反例与解答贡献者 [@liucy0417](https://github.com/liucy0417)，AI 协助参与。
 
 ### 先看一个直观例子
 
@@ -47,6 +49,6 @@ python3 -B check.py candidate.json
 python3 -B audit.py candidate.json
 ```
 
-目前 451,392 ≤ M ≤ 491,008。如果两次都超过 451,392，请在仓库的 Issues 中贴出数据和输出。两种程序都只核验给定的构造。普通规则来源、相关研究和计算细节见[英文题面](README.md)。
+上面的 491,008 为最初的粗略上界。v0.3 从每一注损失的下界入手，证明任意构造至多得 451,392 分，并给出全部取等条件。两套 Python 程序只验证具体构造，全局上界由 Lean 证明。31 类交叠结构另有数学推导和程序复核。
 
-本项目暂无该精确问题的更早文献，如有线索欢迎补充。OpenAI ChatGPT/Codex 协助提出问题、查找文献、推导界、编写验证程序和撰写文本。尚无完整最优性证明、Lean 形式化验证或同行评审。
+[英文题面](README.md) 列出模型背景和相关工作。已查资料中尚未定位到同一问题的更早证明，欢迎补充。OpenAI ChatGPT/Codex 协助提题、检索、寻找反例、推导、形式化、测试、复核和写作。尚未经过外部人工同行评审，也不主张优先权。
