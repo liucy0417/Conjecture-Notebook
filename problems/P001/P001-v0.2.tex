@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,geometry,fontspec,fancyhdr,xcolor,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=18pt,headsep=7mm}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\definecolor{deep}{HTML}{142D45}
+\definecolor{accent}{HTML}{00675B}
+\definecolor{pale}{HTML}{EAF5F2}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={A seven-point counterexample to P001},pdfauthor={liucy0417}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent} CONJECTURE NOTEBOOK \quad / \quad P001}
+\fancyhead[R]{\sffamily\small\color{deep} Extremal combinatorics \quad v0.2}
+\fancyfoot[L]{\sffamily\small\color{deep} @liucy0417 \quad / \quad Counterexample \quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage\ / 1}
+\newcommand{\hd}[1]{\par\vspace{4pt}\textcolor{accent}{\sffamily\large\bfseries #1}\par}
+\newcommand{\tit}[1]{{\sffamily\bfseries\color{deep}\fontsize{21}{24}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\zone}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par}
+\linespread{1.225}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\color{deep}
+\tit{A seven-point counterexample to P001}
+\textit{A counterexample to P001, contributed by \href{https://github.com/liucy0417}{@liucy0417} with AI assistance.}
+\zone{\textbf{Result.} A family of sixteen indexed blocks scores $451\,392$ favorable pairs, exceeding the \href{https://github.com/liucy0417/Conjecture-Notebook/releases/tag/p001-v0.1}{proposed maximum} of $442\,113$ by $9\,279$. The exact maximum remains open.}
+
+\hd{The score}
+Choose sixteen six-element subsets $B_1,\dots,B_{16}$ of $\{1,\dots,33\}$, allowing repetitions. For a six-element draw $D$ and a distinguished index $j\in\{1,\dots,16\}$, count $(D,j)$ once if some block meets $D$ in at least five points, if at least three indices give exactly four hits, or if $B_j$ gives exactly four hits.
+
+\hd{A seven-point construction}
+Take $U=\{1,\ldots,7\}$ and three disjoint six-element sets $V_1,V_2,V_3$ outside $U$. Use all seven sets $U\setminus\{u\}$ for $u\in U$, then use three copies of each $V_i$. This gives $7+3\cdot3=16$ indexed blocks.
+
+\hd{Proof}
+A draw can meet at most one of $U,V_1,V_2,V_3$ in four or more points. If it meets none of them in four or more, the draw contributes zero.
+
+Suppose $D$ meets $U$ in exactly four points. Each of the \textbf{three} points of $U$ outside $D$ can be deleted without losing a hit. Thus three blocks have exactly four hits and all sixteen labels are favorable. If $D$ meets $U$ in five or six points, deleting a point of $U$ outside $D$ preserves at least five hits. Again all labels are favorable.
+
+If $D$ meets some $V_i$ in at least four points, the three copies give the same conclusion. So a draw contributes exactly sixteen labels when one of the four sets meets it in at least four points, and zero otherwise.
+
+For a set of size $s$, the number of such draws is $N_s=\sum_{h=4}^6\binom{s}{h}\binom{33-s}{6-h}$. Hence
+\[
+ N_7=35\cdot325+21\cdot26+7=11\,928,\qquad
+ N_6=15\cdot351+6\cdot27+1=5\,428.
+\]
+The four classes of draws are disjoint. The total is therefore
+\[
+ 16(N_7+3N_6)=16\cdot28\,212=\mathbf{451\,392}>442\,113.\qquad\square
+\]
+\small
+\textbf{Checks and scope.} Both \texttt{check.py} and \texttt{audit.py} reproduce the count from \texttt{counterexample.json}. This argument needs no computer enumeration. The \href{https://github.com/liucy0417/Conjecture-Notebook/blob/p001-v0.1/problems/P001/README.md}{general counting bound} gives $451\,392\le M\le491\,008$ for the maximum $M$. OpenAI ChatGPT/Codex identified the construction and assisted with the proof, checks and exposition. Independent review is welcome.
+\end{document}

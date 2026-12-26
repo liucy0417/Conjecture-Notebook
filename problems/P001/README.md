@@ -1,8 +1,10 @@
 # P001 · Sixteen blocks and a distinguished index
 
-[中文](README.zh-CN.md) · [Two-page note](P001.pdf) · [TeX](P001.tex) · [Example](witness.json) · [Project](../../README.md)
+[中文](README.zh-CN.md) · [Counterexample PDF](P001-v0.2.pdf) · [Original v0.1 note](P001.pdf) · [TeX](P001.tex) · [Example](witness.json) · [Project](../../README.md)
 
-**Open conjecture · v0.1**  
+**Refuted in v0.2.** [A counterexample](counterexample.md) scores **451,392**. The [v0.1 release](https://github.com/liucy0417/Conjecture-Notebook/releases/tag/p001-v0.1) preserves the original question and example below. The exact maximum is open.
+
+
 Proposed here by [@liucy0417](https://github.com/liucy0417) with AI assistance.
 
 ## Question
@@ -15,11 +17,11 @@ Count the pair **once** if any of these conditions holds.
 2. At least three indices $i$ satisfy $|B_i\cap D|=4$. Equal blocks at different indices count separately.
 3. The distinguished block $B_j$ meets $D$ in exactly four elements.
 
-**Conjecture.** The maximum number of favorable pairs is **442,113**. Can you prove the upper bound, or exhibit a family scoring at least **442,114**?
+**Original conjecture (false).** The maximum number of favorable pairs is **442,113**. The challenge was to prove this upper bound or exhibit a family scoring at least **442,114**.
 
 The key tension is between repetition and overlap. With no higher hit, a draw hitting exactly one block in four places earns one point. Hitting two earns two. Hitting three earns sixteen. Repetition is a reliable way to cross this threshold. Could overlaps between different blocks cross it more often?
 
-## A construction
+## Original construction
 
 Use three copies of each of the five disjoint blocks $\{6k+1,\ldots,6k+6\}$ for $0\le k<5$. Use the remaining slot for $\{1,7,13,31,32,33\}$. Two distinct block types meet in at most one point. A draw meeting both in at least four would have size at least $4+4-1=7$, which is impossible.
 
@@ -39,10 +41,10 @@ $$
 f(D)=\begin{cases}16 & z\ge1 \text{ or } y\ge3,\\ y & \text{otherwise.}\end{cases}
 $$
 
-In each case $f(D)\le16z+16y/3$. Summing over all draws, each of the sixteen indices is counted $A$ times in $z$ and $B$ times in $y$. Therefore
+In each case $f(D)\le16z+16y/3$. Summing over all draws, each of the sixteen indices is counted $A$ times in $z$ and $B$ times in $y$. Combining this with the [new example](counterexample.md) gives
 
 $$
-442{,}113\ \le\ \max \sum_D f(D)\ \le\ 16^2(A+B/3)=491{,}008.
+451{,}392\ \le\ \max \sum_D f(D)\ \le\ 16^2(A+B/3)=491{,}008.
 $$
 
 ## Why these conditions?
@@ -61,10 +63,11 @@ In this directory, use Python 3.10 or later. No third-party packages are require
 python3 -B check.py
 python3 -B audit.py
 python3 -B check.py witness.json
+python3 -B audit.py witness.json
 python3 -B -m unittest -v test_counts
 ```
 
-| Favorable labels per draw | Number of draws for the example |
+| Favorable labels per draw | Number of draws for the original witness.json |
 | ---: | ---: |
 | 0 | 1,075,000 |
 | 1 | 5,265 |
@@ -72,7 +75,7 @@ python3 -B -m unittest -v test_counts
 
 [check.py](check.py) enumerates every draw with four or more hits on at least one block, scoring by both the definition and the payout threshold. [audit.py](audit.py) independently evaluates all 1,107,568 draws using sets and the payout rule. Both count the same 17,721,088 possible pairs. Neither searches all families.
 
-To test a candidate, replace the filename with your JSON file in either command. Supply 16 rows of six distinct integers from 1 to 33. Repeated rows are valid. To build the note, run `xelatex P001.tex` twice with Liberation Serif and Liberation Sans installed.
+The default is now [counterexample.json](counterexample.json). To test a candidate, replace the filename with your JSON file in either command. Supply 16 rows of six distinct integers from 1 to 33. Repeated rows are valid. To build the note, run `xelatex P001.tex` twice with Liberation Serif and Liberation Sans installed.
 
 ## Background and attribution
 

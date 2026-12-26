@@ -28,12 +28,12 @@ def exhaustive(rows):
 if __name__ == "__main__":
     if len(sys.argv) > 2:
         sys.exit("Usage: python audit.py [candidate.json]")
-    path = Path(sys.argv[1]) if len(sys.argv) == 2 else Path(__file__).with_name("witness.json")
+    path = Path(sys.argv[1]) if len(sys.argv) == 2 else Path(__file__).with_name("counterexample.json")
     rows = json.loads(path.read_text(encoding="utf-8"))
     exact = exhaustive(rows)
     fast, hist = evaluate(rows)
     if exact != fast or sum(hist.values()) != comb(33, 6):
         raise ArithmeticError("enumerators disagree")
-    if len(sys.argv) == 1 and exact != 442113:
+    if len(sys.argv) == 1 and exact != 451392:
         raise ArithmeticError("witness score changed")
     print(f"Agreed on {exact:,} favorable pairs across {16*comb(33,6):,} outcomes.")

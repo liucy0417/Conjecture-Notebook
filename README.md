@@ -4,29 +4,30 @@
 
 An independent collection of mathematical questions, proofs and reproducible experiments maintained by [@liucy0417](https://github.com/liucy0417).
 
-## Open questions
+## Results and open problems
 
-| ID | Question | Field | Status |
-| --- | --- | --- | --- |
-| [P001](problems/P001/README.md) | Can sixteen indexed blocks cover more than **442,113** favorable outcomes? | Extremal combinatorics | Open in this project · [PDF](problems/P001/P001.pdf) |
+| ID | Question | Current status |
+| --- | --- | --- |
+| [P001](problems/P001/README.md) | Can sixteen indexed blocks score more than 442,113 favorable outcomes? | **Yes.** [Counterexample and proof](problems/P001/counterexample.md) · [PDF](problems/P001/P001-v0.2.pdf) |
+| [P001 · next question](problems/P001/counterexample.md#what-remains-open) | What is the maximum score? | **Open.** 451,392 ≤ M ≤ 491,008 |
 
-### P001 · Where should the sixteenth block go?
+### How seven blocks beat five triples and a singleton
 
-A block repeated three times changes the score for a draw that hits it in four places. One favorable index becomes sixteen. Five such triples use fifteen of the sixteen slots. Is it better to use the last slot on its own, or can a different pattern of overlaps do better?
+Take seven points and form all seven blocks of size six. Any four of the points belong to exactly three blocks. That is precisely the threshold at which a draw earns all sixteen labels. Fill the other nine slots with three disjoint triples of identical blocks, outside the seven points.
 
-The example scores **442,113**. The general counting bound is **491,008**. An exact evaluation of a single family leaves the optimization problem open.
+This scores **451,392** favorable pairs. It exceeds the [original conjecture](https://github.com/liucy0417/Conjecture-Notebook/releases/tag/p001-v0.1) by **9,279**. The example settles the yes-or-no question. Its global optimality is unknown.
 
-[Read the question](problems/P001/README.md) · [Inspect the example](problems/P001/witness.json) · [Check a counterexample](problems/P001/check.py)
+[See the construction](problems/P001/counterexample.json) · [Read the proof in Chinese](problems/P001/counterexample.zh-CN.md) · [Check your own family](problems/P001/check.py)
 
 ```sh
 python3 -B problems/P001/check.py
 python3 -B problems/P001/audit.py
 ```
 
-Python 3.10 or later, standard library only. The second command enumerates all draws.
+Python 3.10 or later, standard library only. The second command traverses all 1,107,568 red draws. Both commands accept a candidate JSON file as an optional argument.
 
 ## Research practice
 
-Each problem has its own statement, assumptions, sources and reproduction instructions. We record later results and corrections separately. Where available, formal proofs will have a pinned toolchain and a build command. We welcome counterexamples, prior references and corrections.
+Each question has a statement, assumptions, sources and reproduction instructions. We record later results and corrections separately, preserving the original version. Where available, formal proofs will have a pinned toolchain and a build command. We welcome counterexamples, prior references and corrections.
 
 The project uses AI assistance. Each problem describes how it was used. Status labels describe the evidence here. They do not imply peer review or priority.

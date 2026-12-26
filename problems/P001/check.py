@@ -66,7 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", nargs="?", type=Path)
     args = parser.parse_args()
-    path = args.candidate or Path(__file__).with_name("witness.json")
+    path = args.candidate or Path(__file__).with_name("counterexample.json")
     try:
         rows = json.loads(path.read_text(encoding="utf-8"))
         score, hist = evaluate(rows)
@@ -75,13 +75,16 @@ def main():
     a = 1 + 6*27
     b = comb(6, 4)*comb(27, 2)
     ceiling = 16*16*(3*a+b)//3
-    target = 5*16*(a+b) + 16*a+b
+    original = 5*16*(a+b) + 16*a+b
+    seven = sum(comb(7,k)*comb(26,6-k) for k in (4, 5, 6))
+    target = 16*(seven + 3*(a+b))
     if score > ceiling or (args.candidate is None and score != target):
         raise ArithmeticError("unexpected result, check the data and the bound")
     print("Favorable index count -> number of draws:", dict(sorted(hist.items())))
     print(f"Score: {score:,} / {16*comb(33,6):,}")
-    print(f"Witness: {target:,}    General upper bound: {ceiling:,}")
-    print("Exceeds the conjectured maximum:", "YES" if score > target else "no")
+    print(f"Current example: {target:,}    General upper bound: {ceiling:,}")
+    print("Refutes the original conjecture:", "YES" if score > original else "no")
+    print("Improves on the current example:", "YES" if score > target else "no")
 
 
 if __name__ == "__main__":

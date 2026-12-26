@@ -15,6 +15,15 @@ class Counts(unittest.TestCase):
         self.assertEqual(counts, {0: 1075000, 1: 5265, 16: 27303})
         self.assertEqual(evaluate(rows[::-1]), (score, counts))
 
+    def test_seven_points(self):
+        rows = json.loads(Path(__file__).with_name("counterexample.json").read_text())
+        score, counts = evaluate(rows)
+        self.assertEqual(counts, {0: 1079356, 16: 28212})
+        seven = sum(comb(7,i)*comb(26,6-i) for i in (4,5,6))
+        six = sum(comb(6,i)*comb(27,6-i) for i in (4,5,6))
+        self.assertEqual(score, 16*(seven+3*six))
+        self.assertEqual(score-442113, 9279)
+
     def test_one_type(self):
         row = list(range(1, 7))
         self.assertEqual(evaluate([row]*16)[0], 16*(163+5265))

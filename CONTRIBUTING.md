@@ -1,6 +1,6 @@
 # Checking a claim
 
-For a correction, prior reference or candidate solution, open an issue with the problem ID in the title. English and Chinese are both welcome. A counterexample to P001 can be a single JSON array, together with the score you obtain.
+For a correction, prior reference or candidate solution, open an issue with the problem ID in the title. English and Chinese are both welcome. P001 has been refuted. To improve the current lower bound, a single JSON array together with its score is sufficient.
 
 - For a proof, state the quantifiers and assumptions, and identify any reliance on computation.
 - For computational evidence, include enough data and commands to reproduce it. A search that finds no improvement needs a separate completeness argument to establish optimality.
